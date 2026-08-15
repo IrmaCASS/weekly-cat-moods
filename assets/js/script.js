@@ -1,12 +1,32 @@
-let image;
-let today = new Date(); /*conceito novo, o de objeto*/
 let weekDays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-let dayToday = today.getDay();
+let today = new Date().getDay();
 
-console.log(dayToday);
-console.log(weekDays[dayToday]);
+document.getElementById("day-name").textContent = weekDays[today];
 
-document.getElementById("day-name").textContent = weekDays[dayToday];
+let catImage = document.getElementById("cat-image");
 
-let  catImage = document.getElementById("cat-image");
-catImage.src = "https://cataas.com/cat";
+async function getDailyCat() {
+    let todayDate = new Date().toDateString();
+    let savedCat = JSON.parse(localStorage.getItem("dailyCat"));
+
+    if (savedCat && savedCat.date === todayDate) {
+        catImage.src = savedCat.imageUrl;
+        return;
+    }
+
+    try {
+        let response = await fetch("https://cataas.com/cat?json=true");
+        let data = await response.json();
+
+        localStorage.setItem("dailyCat", JSON.stringify({
+            date: todayDate,
+            imageUrl: data.url
+        }));
+
+        catImage.src = data.url;
+    } catch (error) {
+        console.error("Erro ao buscar o gato do dia:", error);
+    }
+}
+
+getDailyCat();

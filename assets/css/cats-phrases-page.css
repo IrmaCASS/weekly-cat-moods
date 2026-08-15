@@ -1,8 +1,16 @@
 body{
     background-color: #c2ada7;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    box-sizing: border-box;
 }
 .page{
     position: fixed;
+    top: 0;
+    left:0;
+    width: 100%;
+    height: 100%;
 }
 
 .phrase {
@@ -11,47 +19,51 @@ body{
     font-size: 40px;
     color: #f2f2f2;
     font-weight: 0;
-    margin: 30px 30px;
-    position: fixed;
-    bottom: 100px;
-    right: 200px;
-    z-index: 3; 
+    margin: 0;
+    position: absolute;
+    top: 75%;              /* ajuste esse valor para subir/descer */
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 80%;
+    z-index: 4;      
 }
 
 .autor {
     font-family: 'Times New Roman', Times, serif;
     text-align: center;
-    font-size: 40px;
-    color: #f2f2f2;
+    font-size: 33px;
+    color: #ffe3db;
     font-weight: 600;
-    margin: 30px 30px;
-    position: fixed;
-    bottom: 20px;
-    right: 580px;
-    z-index: 2; 
+    margin: 0;
+    position: absolute;
+    top: 90%;          
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
 }
 
 .cat{
     display: flex;
     justify-content: center;
-    align-items: flex-end;
-    height: 450px;
+    align-items: center;
+    height: 100%;
     width: 100%;
+    z-index: 2;
 }
 
 .cat-img {
-    width: 30%;
-    z-index: 4;
+    max-width: 100%;
+    z-index: 3;
 }
 
 .rectangle {
   width: 100%;         
   height: 300px;       
-  position: fixed;
+  position: absolute;
   bottom: 0px;
   left: 0px;
   width: 100%;
-  height: 400px;
+  height: 40%;
   background-color: #937863;
   z-index: 1;
 }
